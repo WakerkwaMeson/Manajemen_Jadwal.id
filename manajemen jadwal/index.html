@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Jadwal Kuliah - Login Multi-Metode</title>
+    
+    <!-- Library face-api.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <link rel="stylesheet" href="./asset/css/style.css">
+    <style></style>
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <div id="login-page" class="login-page">
+        <div class="login-card">
+            <div class="avatar">👤</div>
+            <h2>Login Member</h2>
+            
+            <!-- Form Login Username & Password -->
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Meson wakerkwa" required>
+                    <span class="required-asterisk">*</span>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="220401048" required>
+                    <span class="required-asterisk">*</span>
+                </div>
+                <button type="submit" class="login-btn">LOGIN</button>
+                <div id="login-error"></div>
+            </form>
+
+            <!-- Tombol Alternatif Login dengan Wajah -->
+            <button id="open-face-modal-btn" class="face-login-btn">🔐 Login dengan Wajah</button>
+            
+            <div class="login-footer">
+                <a href="#" onclick="alert('Fitur ini belum tersedia.'); return false;">Forgot Password ?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN JADWAL -->
+    <div id="schedule-page" class="schedule-page">
+        <div class="schedule-container">
+            <div class="logo-banner">JADWAL KULIAH</div>
+            <div class="schedule-header">
+                <h1>Selamat datang, <span id="welcome-user"></span></h1>
+                <div class="user-actions">
+                    <button id="toggle-edit-btn" class="btn-edit-mode">✏️ Edit Mode</button>
+                    <button id="add-schedule-btn" class="btn-add" style="display:none;">➕ Tambah</button>
+                    <button id="logout-btn" class="btn-logout">🚪 Logout</button>
+                </div>
+            </div>
+            <table id="jadwal-table">
+                <thead>
+                    <tr>
+                        <th>Hari</th>
+                        <th>Jam</th>
+                        <th>Ruang</th>
+                        <th>Mata Kuliah</th>
+                        <th>Kelas</th>
+                        <th>Nama Dosen</th>
+                        <th>Foto URL</th>
+                        <th class="action-col" style="display:none;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL UNTUK FACE RECOGNITION -->
+    <div id="face-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login dengan Pengenalan Wajah</h2>
+            <div id="video-container">
+                <video id="video" autoplay muted></video>
+            </div>
+            <p class="status-message" id="status">Memuat model AI...</p>
+            <div class="modal-buttons">
+                <button id="start-camera-btn" class="btn-primary">Mulai Kamera</button>
+                <button id="register-face-btn" class="btn-success" style="display:none;">Daftarkan Wajah</button>
+                <button id="login-face-btn" class="btn-primary" style="display:none;">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./asset/java/scrip.js"></script>
+</body>
+</html>
